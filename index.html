@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="THE PLATE - Explore our restaurant's digital menu.">
+  <title>THE PLATE | Digital Menu</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="THE PLATE home">
+      <span class="brand-mark">P</span><span>THE <b>PLATE</b></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch colour theme">☾</button>
+      <button class="button button-small" id="accountOpen" type="button">Login / Register</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">FRESH • FLAVOURFUL • MADE WITH LOVE</p>
+        <h1>Good food.<br><span>Great moments.</span></h1>
+        <p class="hero-copy">Discover your next favourite meal. Explore our menu, find something delicious and make every bite memorable.</p>
+        <a class="button" href="#menu">Explore our menu <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-note"><span class="note-star">✦</span><span>Made fresh<br>just for you</span></div>
+    </section>
+
+    <section class="menu-section section" id="menu">
+      <div class="section-heading">
+        <div><p class="eyebrow">WHAT WE SERVE</p><h2>Explore our menu</h2><p class="muted">Delicious choices for every craving.</p></div>
+        <div class="menu-count" id="menuCount">0 items</div>
+      </div>
+      <div class="menu-tools">
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search dishes..." aria-label="Search dishes"></label>
+        <select id="sortSelect" aria-label="Sort menu"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option></select>
+      </div>
+      <div class="category-list" id="categoryList" aria-label="Food categories"></div>
+      <div class="food-grid" id="foodGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="review-section section" id="reviews">
+      <div class="section-heading">
+        <div><p class="eyebrow">KIND WORDS</p><h2>What our guests say</h2><p class="muted">Your feedback makes every visit better.</p></div>
+        <div class="rating-summary"><strong>4.8</strong><span class="stars">★★★★★</span><small>Guest favourite</small></div>
+      </div>
+      <div class="review-layout">
+        <div class="review-list" id="reviewList">
+          <article class="review-card"><div class="review-top"><b>Arun K.</b><span class="stars">★★★★★</span></div><p>“Fresh, tasty food and a lovely experience. The pizza was excellent!”</p><small>Customer review</small></article>
+          <article class="review-card"><div class="review-top"><b>Priya S.</b><span class="stars">★★★★★</span></div><p>“Great flavours, friendly service and a menu with something for everyone.”</p><small>Customer review</small></article>
+        </div>
+        <form class="review-form" id="reviewForm">
+          <h3>Write a review</h3>
+          <label>Your name<input id="reviewName" type="text" maxlength="40" placeholder="Enter your name" required></label>
+          <label>Your rating<select id="reviewRating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★☆ - Very good</option><option value="3">★★★☆☆ - Good</option><option value="2">★★☆☆☆ - Fair</option><option value="1">★☆☆☆☆ - Poor</option></select></label>
+          <label>Your review<textarea id="reviewMessage" rows="3" maxlength="300" placeholder="Tell us about your experience..." required></textarea></label>
+          <button class="button" type="submit">Submit review</button>
+          <p class="form-message" id="reviewMessageStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-section section" id="contact">
+      <div><p class="eyebrow">COME SAY HELLO</p><h2>Good food is<br>always worth sharing.</h2></div>
+      <div class="contact-details"><p><span>⌖</span> Coimbatore, Tamil Nadu, India</p><p><span>◷</span> Every day · 10:00 AM – 10:00 PM</p><p><span>☎</span> +91 98765 43210</p><p><span>✉</span> hello@theplate.example</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">P</span><span>THE <b>PLATE</b></span></a><p>Made for food lovers. © <span id="year"></span> THE PLATE.</p></footer>
+
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <section class="account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <button class="modal-close" id="accountClose" type="button" aria-label="Close">×</button>
+      <p class="eyebrow">WELCOME TO THE PLATE</p><h2 id="accountTitle">Welcome back</h2>
+      <div class="account-tabs"><button class="tab active" id="loginTab" type="button">Login</button><button class="tab" id="registerTab" type="button">Register</button></div>
+      <form id="accountForm">
+        <label id="accountNameLabel" hidden>Your name<input id="accountName" type="text" placeholder="Your name"></label>
+        <label>Email address<input id="accountEmail" type="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="accountPassword" type="password" minlength="6" placeholder="At least 6 characters" required></label>
+        <button class="button full-button" id="accountSubmit" type="submit">Login</button>
+        <p class="form-message" id="accountStatus" role="status"></p>
+      </form>
+      <p class="fine-print">Demo interface: connect a secure backend and database to enable real customer accounts. Do not use real passwords on this demo.</p>
+    </section>
+  </div>
+</body>
+</html>
